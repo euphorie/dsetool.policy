@@ -24,6 +24,12 @@ class DSEToolWebHelpers(OSHAWebHelpers):
     }
 
     @property
+    @memoize
+    def get_survey_title(self):
+        survey = self._survey
+        return survey.title if survey else None
+
+    @property
     def navigation_tree_legend(self):
         if getattr(self._survey, "tool_type", None) == "inventory":
             return [
