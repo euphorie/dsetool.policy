@@ -5,8 +5,10 @@ from lxml import etree
 from lxml import html
 from zope.component import getMultiAdapter
 
+import json
 
-class ClientStylesheetTests(EuphorieIntegrationTestCase):
+
+class ClientResourceTests(EuphorieIntegrationTestCase):
     layer = DSETOOL_POLICY_INTEGRATION_TESTING
     request_layer = IDSEToolPolicyClientLayer
 
@@ -30,3 +32,20 @@ class ClientStylesheetTests(EuphorieIntegrationTestCase):
                 self.assertEqual(
                     etree.fromstring(image).tag, "{http://www.w3.org/2000/svg}svg"
                 )
+
+    def test_client_glossary_and_languages(self):
+        client = self.portal.client
+        request = self.get_client_request(client=client)
+        helpers = getMultiAdapter((client, request), name="webhelpers")
+        script = html.fragment_fromstring(helpers.custom_js)
+        directory = "++resource++dsetool.resources/javascript"
+        path = f"{directory}/glossary.js"
+        self.assertEqual(script.get("src"), f"{client.absolute_url()}/{path}")
+        self.assertTrue(client.restrictedTraverse(path).GET())
+
+        languages = "AT_de de en es et is lt no pt ro sl".split()
+        for language in languages:
+            with self.subTest(language=language):
+                path = f"{directory}/json/glossary_{language}.json"
+                terms = json.loads(client.restrictedTraverse(path).GET())
+                self.assertIsInstance(terms, dict)
