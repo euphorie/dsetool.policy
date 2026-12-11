@@ -493,3 +493,23 @@ msgstr ""
 #: src/dsetool/policy/browser/templates/status_inventory.pt:43
 msgid "title_with_vowel_status_of"
 msgstr ""
+
+#. Default: "Options"
+#: src/dsetool/policy/browser/templates/choice_view.pt:44
+msgid "header_options"
+msgstr ""
+
+#. Default: "Option ${number}"
+#: src/dsetool/policy/browser/templates/choice_view.pt:55
+msgid "choice_option_header"
+msgstr ""
+
+#. Default: "Recommendations"
+#: src/dsetool/policy/browser/templates/option_view.pt:52
+msgid "header_recommendations"
+msgstr ""
+
+#. Default: "Recommendation ${number}"
+#: src/dsetool/policy/browser/templates/option_view.pt:66
+msgid "choice_recommendation_header"
+msgstr ""
