@@ -133,7 +133,7 @@
   <!-- Choice -->
   <browser:page
       name="identification"
-      for="euphorie.client.model.Choice"
+      for="dsetool.policy.model.Choice"
       class=".choice.IdentificationView"
       template="templates/choice_identification.pt"
       permission="euphorie.client.ViewSurvey"
@@ -142,7 +142,7 @@
 
   <browser:page
       name="identification_feedback"
-      for="euphorie.client.model.Choice"
+      for="dsetool.policy.model.Choice"
       class=".choice.IdentificationFeedbackView"
       template="templates/choice_identification_feedback.pt"
       permission="euphorie.client.ViewSurvey"

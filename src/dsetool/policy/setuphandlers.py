@@ -1,3 +1,5 @@
+from dsetool.policy.model import Choice
+from dsetool.policy.model import Option
 from euphorie.client import model
 from plone import api
 from Products.CMFPlone.interfaces import INonInstallable
@@ -53,7 +55,7 @@ def ensure_inventory_tables():
         return
     model.metadata.create_all(
         connection,
-        tables=[model.Choice.__table__, model.Option.__table__],
+        tables=[Choice.__table__, Option.__table__],
         checkfirst=True,
     )
     datamanager.mark_changed(session)

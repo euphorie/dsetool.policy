@@ -1,6 +1,6 @@
+from dsetool.policy.model import Choice
 from euphorie.client import utils
 from euphorie.client.browser import session
-from euphorie.client.model import Choice
 from euphorie.client.model import SurveyTreeItem
 from euphorie.client.survey import _StatusHelper
 from Products.Five import BrowserView
