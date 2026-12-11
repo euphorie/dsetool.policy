@@ -836,3 +836,13 @@ msgstr "Soovituste ja e-tööriista sisu viimane uuendus"
 #: src/dsetool/policy/browser/recommendations_dictionary.py:52
 msgid "label_part"
 msgstr "Osa"
+
+#. Default: "Measures:"
+#: euphorie/client/browser/templates/report_inventory.pt:73
+msgid "Measures:"
+msgstr "Meetmed:"
+
+#. Default: "Your answer:"
+#: euphorie/client/browser/templates/report_inventory.pt:71
+msgid "Your answer:"
+msgstr "Teie vastus:"

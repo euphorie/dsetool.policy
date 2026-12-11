@@ -833,3 +833,13 @@ msgstr "Síðasta uppfærsla á ráðleggingum og efni rafræna verkfærisins"
 #: src/dsetool/policy/browser/recommendations_dictionary.py:52
 msgid "label_part"
 msgstr "Hluti"
+
+#. Default: "Measures:"
+#: euphorie/client/browser/templates/report_inventory.pt:73
+msgid "Measures:"
+msgstr "Ráðstafanir:"
+
+#. Default: "Your answer:"
+#: euphorie/client/browser/templates/report_inventory.pt:71
+msgid "Your answer:"
+msgstr "Svar þitt:"

@@ -845,3 +845,13 @@ msgstr "Última atualização das recomendações e do conteúdo da ferramenta e
 #: src/dsetool/policy/browser/recommendations_dictionary.py:52
 msgid "label_part"
 msgstr "Parte"
+
+#. Default: "Measures:"
+#: euphorie/client/browser/templates/report_inventory.pt:73
+msgid "Measures:"
+msgstr "Medidas:"
+
+#. Default: "Your answer:"
+#: euphorie/client/browser/templates/report_inventory.pt:71
+msgid "Your answer:"
+msgstr "A sua resposta:"
