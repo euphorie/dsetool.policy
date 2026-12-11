@@ -1,6 +1,9 @@
+from euphorie.client import model
 from plone import api
 from Products.CMFPlone.interfaces import INonInstallable
+from sqlalchemy import inspect
 from zope.interface import implementer
+from zope.sqlalchemy import datamanager
 
 
 @implementer(INonInstallable)
@@ -41,9 +44,23 @@ class HiddenProfiles(object):
         ]
 
 
+def ensure_inventory_tables():
+    """Add the inventory tables to an initialized Euphorie database."""
+    session = model.Session()
+    connection = session.connection()
+    # On a new installation init-db creates the entire shared metadata later.
+    if not inspect(connection).has_table("tree"):
+        return
+    model.metadata.create_all(
+        connection,
+        tables=[model.Choice.__table__, model.Option.__table__],
+        checkfirst=True,
+    )
+    datamanager.mark_changed(session)
+
+
 def post_install(context):
-    """Post install script"""
-    # Do something at the end of the installation of this package.
+    ensure_inventory_tables()
 
 
 def _clean_up_plone_displayed_types():
