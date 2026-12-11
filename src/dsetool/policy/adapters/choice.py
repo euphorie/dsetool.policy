@@ -2,8 +2,11 @@ from Acquisition import aq_chain
 from Acquisition import aq_inner
 from euphorie.content.fti import ConditionalDexterityFTI
 from euphorie.content.fti import IConstructionFilter
+from euphorie.content.survey import get_tool_type
 from euphorie.content.survey import ISurvey
+from euphorie.content.utils import IToolTypesInfo
 from zope.component import adapter
+from zope.component import getUtility
 from zope.interface import implementer
 from zope.interface import Interface
 
@@ -29,6 +32,11 @@ class ChoiceConstructionFilter:
         """
         for parent in aq_chain(aq_inner(self.container)):
             if ISurvey.providedBy(parent):
-                return parent.get_tool_type_info().get("allow_choice", False)
+                info = getUtility(IToolTypesInfo)
+                tool_types = info()
+                tool_type = get_tool_type(parent)
+                if tool_type not in tool_types:
+                    tool_type = info.default_tool_type
+                return tool_types[tool_type].get("allow_choice", False)
         # If we're not inside a survey we don't care what happens
         return True
