@@ -1,4 +1,5 @@
 from Acquisition import Implicit
+from dsetool.policy.browser.risk import RiskIdentificationView
 from dsetool.policy.interfaces import IDSEToolPolicyClientLayer
 from dsetool.policy.testing import DSETOOL_POLICY_INTEGRATION_TESTING
 from euphorie.client import model
@@ -72,14 +73,22 @@ class FindNextQuestionTests(NavigationViewTestCase):
     def test_risk_navigation_uses_the_client_layer(self):
         survey = createSurvey()
         risk = survey.addChild(model.Risk(title="Risk", zodb_path="1"))
-        policy_view = self.view(risk, survey)
-        risk_view = IdentificationView(policy_view.context, policy_view.request)
-        self.assertIsInstance(risk_view.navigation, type(policy_view))
+        choice = survey.addChild(model.Choice(title="Choice", zodb_path="2"))
+        context = risk.__of__(TraversedSession(survey))
+        request = self.get_client_request()
+        view = getMultiAdapter((context, request), name="identification")
+        self.assertIsInstance(view, RiskIdentificationView)
+        view.proceed_to_next({"next": "skip"})
+        path = "/".join(choice.short_path)
+        self.assertEqual(
+            request.response.getHeader("Location"),
+            f"http://nohost/survey/{path}/@@identification",
+        )
 
         request = self.request.clone()
         alsoProvides(request, IClientSkinLayer)
-        risk_view = IdentificationView(policy_view.context, request)
-        self.assertIs(risk_view.navigation, risk_view)
+        view = getMultiAdapter((context, request), name="identification")
+        self.assertIs(view.proceed_to_next.__func__, IdentificationView.proceed_to_next)
 
     def testSingleQuestion(self):
         survey = createSurvey()

@@ -122,6 +122,14 @@
       layer="plonetheme.nuplone.skin.interfaces.NuPloneSkin"
       />
 
+  <browser:page
+      name="identification"
+      for="euphorie.client.model.Risk"
+      class=".risk.RiskIdentificationView"
+      permission="euphorie.client.ViewSurvey"
+      layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
+      />
+
   <!-- Choice -->
   <browser:page
       name="identification"
