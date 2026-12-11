@@ -47,6 +47,53 @@
       layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
       />
 
+  <browser:page
+      name="status_inventory"
+      for="euphorie.client.adapters.session_traversal.ITraversedSurveySession"
+      class=".status.StatusInventory"
+      template="templates/status_inventory.pt"
+      permission="euphorie.client.ViewSurvey"
+      layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
+      />
+
+  <configure package="osha.oira.client.browser">
+    <browser:page
+        name="status"
+        for="euphorie.client.adapters.session_traversal.ITraversedSurveySession"
+        class="dsetool.policy.browser.status.Status"
+        template="templates/status.pt"
+        permission="euphorie.client.ViewSurvey"
+        layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
+        />
+  </configure>
+
+  <configure package="euphorie.client.browser">
+    <browser:page
+        name="status_info"
+        for="euphorie.client.adapters.session_traversal.ITraversedSurveySession"
+        class="dsetool.policy.browser.status.Status"
+        template="templates/status_info.pt"
+        permission="euphorie.client.ViewSurvey"
+        layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
+        />
+    <browser:page
+        name="risks_overview"
+        for="euphorie.client.adapters.session_traversal.ITraversedSurveySession"
+        class="dsetool.policy.browser.status.RisksOverview"
+        template="templates/risks_overview.pt"
+        permission="euphorie.client.ViewSurvey"
+        layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
+        />
+    <browser:page
+        name="measures_overview"
+        for="euphorie.client.adapters.session_traversal.ITraversedSurveySession"
+        class="dsetool.policy.browser.status.MeasuresOverview"
+        template="templates/measures_overview.pt"
+        permission="euphorie.client.ViewSurvey"
+        layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
+        />
+  </configure>
+
   <!-- Choice -->
   <browser:page
       name="identification"
