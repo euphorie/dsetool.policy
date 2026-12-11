@@ -12,7 +12,11 @@ class ChoiceConstructionFilterTests(EuphorieIntegrationTestCase):
             self.portal.sectors.nl, "euphorie.sector", title="Sector"
         )
         group = createContentInContainer(sector, "euphorie.surveygroup", title="Group")
-        for tool_type, allowed in (("inventory", True), ("classic", False)):
+        for tool_type, allowed in (
+            ("inventory", True),
+            ("classic", False),
+            ("retired-tool-type", False),
+        ):
             with self.subTest(tool_type=tool_type):
                 survey = createContentInContainer(
                     group, "euphorie.survey", title=tool_type, tool_type=tool_type
