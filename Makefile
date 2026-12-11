@@ -12,7 +12,7 @@ clean::
 	-rm ${TARGETS}
 
 pot:
-	i18ndude rebuild-pot --pot $(EUPHORIE_POT) --merge inventory-report-labels.pot src/dsetool/policy --create euphorie
+	i18ndude rebuild-pot --pot $(EUPHORIE_POT) src/dsetool/policy --create euphorie
 	$(MAKE) $(MFLAGS) $(EUPHORIE_PO_FILES)
 
 $(EUPHORIE_PO_FILES): src/dsetool/policy/locales/euphorie.pot
