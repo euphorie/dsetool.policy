@@ -787,3 +787,8 @@ msgstr ""
 
 msgid "Last update of recommendations and e-tool content"
 msgstr ""
+
+#. Default: "Part"
+#: src/dsetool/policy/browser/recommendations_dictionary.py:52
+msgid "label_part"
+msgstr "Deel"

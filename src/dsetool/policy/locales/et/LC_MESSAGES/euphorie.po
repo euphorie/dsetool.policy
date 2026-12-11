@@ -831,3 +831,8 @@ msgstr "Kiire algus"
 
 msgid "Last update of recommendations and e-tool content"
 msgstr "Soovituste ja e-tööriista sisu viimane uuendus"
+
+#. Default: "Part"
+#: src/dsetool/policy/browser/recommendations_dictionary.py:52
+msgid "label_part"
+msgstr "Osa"
