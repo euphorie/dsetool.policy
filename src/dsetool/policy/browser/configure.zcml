@@ -104,6 +104,25 @@
   </configure>
 
   <!-- NuPlone content views -->
+  <configure package="euphorie.content.browser">
+    <browser:page
+        name="nuplone-view"
+        for="euphorie.content.module.Module"
+        class="dsetool.policy.browser.nuplone.InventoryModuleView"
+        template="templates/module_view.pt"
+        permission="zope2.View"
+        layer="plonetheme.nuplone.skin.interfaces.NuPloneSkin"
+        />
+    <browser:page
+        name="nuplone-view"
+        for="euphorie.content.profilequestion.ProfileQuestion"
+        class="dsetool.policy.browser.nuplone.InventoryProfileQuestionView"
+        template="templates/profilequestion_view.pt"
+        permission="zope2.View"
+        layer="plonetheme.nuplone.skin.interfaces.NuPloneSkin"
+        />
+  </configure>
+
   <browser:page
       name="nuplone-view"
       for="dsetool.policy.content.choice.IChoice"
