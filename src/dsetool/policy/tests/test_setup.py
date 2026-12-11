@@ -108,6 +108,11 @@ class TestUninstall(unittest.TestCase):
         self.installer.uninstall_product("dsetool.policy")
         setRoles(self.portal, TEST_USER_ID, roles_before)
 
+    def test_survey_feedback_behavior_removed(self):
+        behaviors = self.portal.portal_types["euphorie.survey"].behaviors
+        self.assertNotIn("dsetool.immediate_feedback", behaviors)
+        self.assertIn("osha.oira.content.survey.IOSHASurvey", behaviors)
+
     def test_inventory_tool_type_removed(self):
         self.assertNotIn("inventory", getUtility(IToolTypesInfo)())
 
