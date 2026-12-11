@@ -1,6 +1,7 @@
 """Setup tests for this package."""
 
 from dsetool.policy import testing
+from euphorie.content.utils import IToolTypesInfo
 from Persistence.mapping import PersistentMapping
 from plone import api
 from plone.app.testing import setRoles
@@ -8,6 +9,7 @@ from plone.app.testing import TEST_USER_ID
 from plone.base.utils import get_installer
 from Products.CMFPlone.WorkflowTool import WorkflowTool
 from zope.component import getMultiAdapter
+from zope.component import getUtility
 from zope.publisher.interfaces import IPublishTraverse
 
 import unittest
@@ -46,6 +48,22 @@ class TestSetup(unittest.TestCase):
             ),
             True,
         )
+
+    def test_inventory_tool_type(self):
+        info = getUtility(IToolTypesInfo)
+        self.assertEqual(list(info()), ["classic", "existing_measures", "inventory"])
+        self.assertEqual(info.default_tool_type, "classic")
+        self.assertTrue(info()["inventory"]["allow_choice"])
+
+    def test_inventory_tool_type_upgrade(self):
+        self.portal.getSiteManager().unregisterUtility(provided=IToolTypesInfo)
+        self.assertNotIn("inventory", getUtility(IToolTypesInfo)())
+
+        setup = self.portal.portal_setup
+        steps = setup.listUpgrades("dsetool.policy:default", show_old=True, simple=True)
+        step = next(step for step in steps if step.dest == ("20261211000000",))
+        step.doStep(setup)
+        self.assertTrue(getUtility(IToolTypesInfo)()["inventory"]["allow_choice"])
 
     def test_workflows_assignments(self):
         """Check the workflow assignment for the custom dsetool types"""
@@ -89,6 +107,9 @@ class TestUninstall(unittest.TestCase):
         setRoles(self.portal, TEST_USER_ID, ["Manager"])
         self.installer.uninstall_product("dsetool.policy")
         setRoles(self.portal, TEST_USER_ID, roles_before)
+
+    def test_inventory_tool_type_removed(self):
+        self.assertNotIn("inventory", getUtility(IToolTypesInfo)())
 
     def test_product_uninstalled(self):
         """Test if dsetool.policy is cleanly uninstalled."""
