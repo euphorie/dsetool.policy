@@ -11,4 +11,5 @@ recursive-include src *.css
 recursive-include src *.js
 recursive-include src *.json
 recursive-include src *.svg
+recursive-include src/dsetool/policy/browser/dictionary_images *.png
 exclude Makefile
