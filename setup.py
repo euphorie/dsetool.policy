@@ -49,6 +49,7 @@ setup(
         # -*- Extra requirements: -*-
         "collective.ftw.upgrade",
         "osha.oira",
+        "roman",
         "z3c.jbot",
     ],
     extras_require={
