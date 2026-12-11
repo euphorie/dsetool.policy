@@ -1,10 +1,10 @@
+from dsetool.policy.interfaces import IDSEToolPolicyClientLayer
 from dsetool.policy.model import Choice
 from dsetool.policy.testing import DSETOOL_POLICY_INTEGRATION_TESTING
 from euphorie.client import model
 from euphorie.client import navigation
 from euphorie.client.browser.risk import ActionPlanView
 from euphorie.client.tests.test_navigation import createSurvey
-from euphorie.client.tests.test_navigation import MockRequest
 from euphorie.testing import EuphorieIntegrationTestCase
 
 
@@ -56,9 +56,10 @@ class ActionPlanNavigationTests(EuphorieIntegrationTestCase):
 
 class GetTreeDataTests(EuphorieIntegrationTestCase):
     layer = DSETOOL_POLICY_INTEGRATION_TESTING
+    request_layer = IDSEToolPolicyClientLayer
 
     def createSqlData(self):
-        self.request = MockRequest()
+        self.request = self.get_client_request()
         self.session, self.survey = createSurvey()
         self.survey.restrictedTraverse = lambda x: None
         self.request.survey = self.survey
@@ -168,3 +169,34 @@ class GetTreeDataTests(EuphorieIntegrationTestCase):
         self.assertEqual(data["children"][1]["id"], mod2.id)
         self.assertEqual(data["children"][1]["current"], False)
         self.assertEqual(data["children"][1]["active"], False)
+
+    def test_choice_visibility_and_status(self):
+        self.createSqlData()
+        followup = self.mod1.addChild(
+            Choice(
+                title="Follow-up",
+                zodb_path="a/c",
+                condition="a/b/no|a/b/yes",
+                postponed=True,
+            )
+        )
+
+        def entries():
+            tree = navigation.getTreeData(self.request, self.mod1, survey=self.survey)
+            return [(c["id"], c["class"]) for c in tree["children"][0]["children"]]
+
+        self.assertEqual(entries(), [(self.c1.id, None)])
+        self.c1.set_options_by_zodb_path(["a/b/yes"])
+        self.assertEqual(
+            entries(), [(self.c1.id, "answered"), (followup.id, "answered")]
+        )
+
+    def test_root_choice(self):
+        self.createSqlData()
+        choice = self.survey.addChild(Choice(title="Root choice", zodb_path="b"))
+        self.session.flush()
+        tree = navigation.getTreeData(self.request, choice, survey=self.survey)
+        self.assertEqual(
+            [(item["title"], item["current"]) for item in tree["children"]],
+            [("module 1", False), ("Root choice", True)],
+        )
