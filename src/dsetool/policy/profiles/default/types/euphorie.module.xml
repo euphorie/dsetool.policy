@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <object name="euphorie.module">
+  <property name="allowed_content_types" purge="false">
+    <element value="euphorie.choice" />
+  </property>
   <property name="behaviors" purge="false">
     <element value="dsetool.module_recommendation" />
   </property>
