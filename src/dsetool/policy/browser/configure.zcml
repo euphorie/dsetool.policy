@@ -22,6 +22,14 @@
   </configure>
 
   <browser:page
+      name="navigation"
+      for="*"
+      class=".navigation.NavigationView"
+      permission="zope.Public"
+      layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
+      />
+
+  <browser:page
       name="start"
       for="euphorie.client.adapters.session_traversal.ITraversedSurveySession"
       class="euphorie.client.browser.session.Start"
