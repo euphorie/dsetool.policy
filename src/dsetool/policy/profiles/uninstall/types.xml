@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object name="portal_types">
+  <object name="euphorie.choice" remove="true" />
+  <object name="euphorie.option" remove="true" />
+  <object name="euphorie.recommendation" remove="true" />
+</object>

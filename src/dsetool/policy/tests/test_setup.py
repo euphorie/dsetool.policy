@@ -2,12 +2,10 @@
 
 from dsetool.policy import testing
 from euphorie.content.utils import IToolTypesInfo
-from Persistence.mapping import PersistentMapping
 from plone import api
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
 from plone.base.utils import get_installer
-from Products.CMFPlone.WorkflowTool import WorkflowTool
 from zope.component import getMultiAdapter
 from zope.component import getUtility
 from zope.publisher.interfaces import IPublishTraverse
@@ -66,22 +64,13 @@ class TestSetup(unittest.TestCase):
         self.assertTrue(getUtility(IToolTypesInfo)()["inventory"]["allow_choice"])
 
     def test_workflows_assignments(self):
-        """Check the workflow assignment for the custom dsetool types"""
-        portal_types = [
-            "euphorie.choice",
-            "euphorie.recommendation",
-            "euphorie.option",
-        ]
-
-        pw: WorkflowTool = api.portal.get_tool("portal_workflow")
-        chains_by_type: PersistentMapping = pw._chains_by_type  # type: ignore
-
-        for portal_type in portal_types:
-            self.assertTupleEqual(
-                chains_by_type[portal_type],
-                (),
-                f"Workflow chain for {portal_type} is not empty",
-            )
+        workflow = api.portal.get_tool("portal_workflow")
+        self.assertEqual(workflow.getChainFor("euphorie.choice"), ())
+        self.assertEqual(workflow.getChainFor("euphorie.option"), ())
+        self.assertEqual(
+            workflow.getChainFor("euphorie.recommendation"),
+            ("dsetool_recommendation_workflow",),
+        )
 
     def test_plone_displayed_types(self):
         """Check that the custom dsetool types are in the Plone displayed types list."""
@@ -107,6 +96,10 @@ class TestUninstall(unittest.TestCase):
         setRoles(self.portal, TEST_USER_ID, ["Manager"])
         self.installer.uninstall_product("dsetool.policy")
         setRoles(self.portal, TEST_USER_ID, roles_before)
+
+    def test_inventory_types_removed(self):
+        for name in ("choice", "option", "recommendation"):
+            self.assertNotIn(f"euphorie.{name}", self.portal.portal_types.objectIds())
 
     def test_module_choice_type_removed(self):
         allowed = self.portal.portal_types["euphorie.module"].allowed_content_types

@@ -97,7 +97,7 @@
   <!-- NuPlone content views -->
   <browser:page
       name="nuplone-view"
-      for="euphorie.content.choice.IChoice"
+      for="dsetool.policy.content.choice.IChoice"
       class=".nuplone.ChoiceView"
       template="templates/choice_view.pt"
       permission="zope2.View"
@@ -106,7 +106,7 @@
 
   <browser:page
       name="nuplone-view"
-      for="euphorie.content.option.IOption"
+      for="dsetool.policy.content.option.IOption"
       class="plone.dexterity.browser.view.DefaultView"
       template="templates/option_view.pt"
       permission="zope2.View"
@@ -115,7 +115,7 @@
 
   <browser:page
       name="nuplone-view"
-      for="euphorie.content.recommendation.IRecommendation"
+      for="dsetool.policy.content.recommendation.IRecommendation"
       class="plone.dexterity.browser.view.DefaultView"
       template="templates/recommendation_view.pt"
       permission="zope2.View"
