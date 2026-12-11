@@ -38,6 +38,12 @@
       />
 
   <utility
+      provides="zope.schema.interfaces.IVocabularyFactory"
+      name="euphorie.choice_conditions_vocabulary"
+      component=".vocabularies.ChoiceConditionsVocabulary"
+      />
+
+  <utility
       factory=".setuphandlers.HiddenProfiles"
       name="dsetool.policy-hiddenprofiles"
       />
