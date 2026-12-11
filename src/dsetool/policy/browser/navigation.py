@@ -1,3 +1,4 @@
+from dsetool.policy.model import VISIBLE_QUESTION_FILTER
 from euphorie.client import model
 from euphorie.client.interfaces import CustomRisksModifiedEvent
 from euphorie.client.navigation import FindNextQuestion
@@ -11,7 +12,7 @@ from zope.event import notify
 
 
 class NavigationView(BrowserView):
-    question_filter = None
+    question_filter = VISIBLE_QUESTION_FILTER
 
     @property
     @memoize

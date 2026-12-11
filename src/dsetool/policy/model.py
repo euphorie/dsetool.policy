@@ -3,6 +3,7 @@
 from euphorie.client import model
 from sqlalchemy import orm
 from sqlalchemy import schema
+from sqlalchemy import sql
 from sqlalchemy import types
 from z3c.saconfig import Session
 
@@ -76,3 +77,35 @@ class Option(model.BaseObject):
     )
     zodb_path = schema.Column(types.String(512), nullable=False)
     choice = orm.relationship(Choice, back_populates="options")
+
+
+def _visible_question_filter():
+    tree = model.SurveyTreeItem.__table__
+    choice = Choice.__table__
+    option = Option.__table__
+    answered = tree.alias("answered_choice")
+
+    # Match a whole option path in a pipe-separated list. REPLACE treats
+    # characters such as "_" and "%" in paths literally on both SQL backends.
+    conditions = "|" + choice.c.condition + "|"
+    selected_path = "|" + option.c.zodb_path + "|"
+    selected = (
+        sql.select(option.c.id)
+        .select_from(option.join(answered, option.c.choice_id == answered.c.id))
+        .where(
+            answered.c.session_id == tree.c.session_id,
+            sql.func.replace(conditions, selected_path, "") != conditions,
+        )
+        .correlate(tree, choice)
+        .exists()
+    )
+    hidden_choice = (
+        sql.select(choice.c.id)
+        .where(choice.c.id == tree.c.id, choice.c.condition != "", ~selected)
+        .correlate(tree)
+        .exists()
+    )
+    return ~hidden_choice
+
+
+VISIBLE_QUESTION_FILTER = _visible_question_filter()
