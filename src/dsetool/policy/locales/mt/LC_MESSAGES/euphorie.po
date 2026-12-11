@@ -797,3 +797,13 @@ msgstr ""
 #: src/dsetool/policy/browser/recommendations_dictionary.py:52
 msgid "label_part"
 msgstr "Parti"
+
+#. Default: "Measures:"
+#: euphorie/client/browser/templates/report_inventory.pt:73
+msgid "Measures:"
+msgstr "Miżuri:"
+
+#. Default: "Your answer:"
+#: euphorie/client/browser/templates/report_inventory.pt:71
+msgid "Your answer:"
+msgstr "It-tweġiba tiegħek:"

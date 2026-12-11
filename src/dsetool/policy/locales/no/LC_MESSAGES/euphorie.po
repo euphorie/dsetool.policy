@@ -849,3 +849,13 @@ msgstr "Siste oppdatering av anbefalinger og innhold i e-verktøyet"
 #: src/dsetool/policy/browser/recommendations_dictionary.py:52
 msgid "label_part"
 msgstr "Del"
+
+#. Default: "Measures:"
+#: euphorie/client/browser/templates/report_inventory.pt:73
+msgid "Measures:"
+msgstr "Tiltak:"
+
+#. Default: "Your answer:"
+#: euphorie/client/browser/templates/report_inventory.pt:71
+msgid "Your answer:"
+msgstr "Ditt svar:"
