@@ -24,6 +24,13 @@ class DSEToolWebHelpers(OSHAWebHelpers):
 
     @property
     @memoize
+    def is_show_immediate_feedback(self):
+        if not self._survey.tool_type == "inventory":
+            return False
+        return getattr(self._survey, "show_immediate_feedback", False)
+
+    @property
+    @memoize
     def custom_js(self):
         """Return custom JavaScript where necessary."""
         glossary_js = (

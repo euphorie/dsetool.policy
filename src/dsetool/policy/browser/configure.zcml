@@ -47,6 +47,25 @@
       layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
       />
 
+  <!-- Choice -->
+  <browser:page
+      name="identification"
+      for="euphorie.client.model.Choice"
+      class=".choice.IdentificationView"
+      template="templates/choice_identification.pt"
+      permission="euphorie.client.ViewSurvey"
+      layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
+      />
+
+  <browser:page
+      name="identification_feedback"
+      for="euphorie.client.model.Choice"
+      class=".choice.IdentificationFeedbackView"
+      template="templates/choice_identification_feedback.pt"
+      permission="euphorie.client.ViewSurvey"
+      layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
+      />
+
   <browser:page
       name="list-questions"
       for="osha.oira.content.survey.IOSHASurveyMarker"
