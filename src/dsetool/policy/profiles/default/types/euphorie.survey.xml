@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object name="euphorie.survey">
+  <property name="behaviors" purge="false">
+    <element value="dsetool.immediate_feedback" />
+  </property>
+</object>
