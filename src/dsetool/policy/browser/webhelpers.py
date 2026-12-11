@@ -1,3 +1,4 @@
+from euphorie import MessageFactory as _
 from osha.oira.client.browser.webhelpers import OSHAWebHelpers
 from plone import api
 from plone.memoize.instance import memoize
@@ -21,6 +22,17 @@ class DSEToolWebHelpers(OSHAWebHelpers):
         "es": "/dangerous-substances/es/acerca-de-la-herramienta-electrónica.html",
         "lt": "/dangerous-substances/lt/apie-epriemonę.html",
     }
+
+    @property
+    def navigation_tree_legend(self):
+        if getattr(self._survey, "tool_type", None) == "inventory":
+            return [
+                {"class": "unvisited", "title": _("Not yet answered")},
+                {"class": "answered", "title": _("Answered")},
+            ]
+        legend = super().navigation_tree_legend
+        # Older Euphorie DS eTool releases provide the legend as a method.
+        return legend() if callable(legend) else legend
 
     @property
     @memoize

@@ -421,3 +421,11 @@ msgstr ""
 #. Default: "Continue"
 msgid "label_continue"
 msgstr ""
+
+#: src/dsetool/policy/browser/webhelpers.py:30
+msgid "Not yet answered"
+msgstr ""
+
+#: src/dsetool/policy/browser/webhelpers.py:31
+msgid "Answered"
+msgstr ""
