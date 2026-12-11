@@ -108,6 +108,11 @@ class TestUninstall(unittest.TestCase):
         self.installer.uninstall_product("dsetool.policy")
         setRoles(self.portal, TEST_USER_ID, roles_before)
 
+    def test_module_recommendation_behavior_removed(self):
+        behaviors = self.portal.portal_types["euphorie.module"].behaviors
+        self.assertNotIn("dsetool.module_recommendation", behaviors)
+        self.assertTrue(behaviors)
+
     def test_survey_feedback_behavior_removed(self):
         behaviors = self.portal.portal_types["euphorie.survey"].behaviors
         self.assertNotIn("dsetool.immediate_feedback", behaviors)

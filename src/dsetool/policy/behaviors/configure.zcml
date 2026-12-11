@@ -10,4 +10,10 @@
       provides=".immediate_feedback.IImmediateFeedback"
       />
 
+  <plone:behavior
+      name="dsetool.module_recommendation"
+      title="Module recommendation"
+      provides=".module_recommendation.IModuleRecommendation"
+      />
+
 </configure>
