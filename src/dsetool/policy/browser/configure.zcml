@@ -208,6 +208,14 @@
 
   <browser:page
       name="identification"
+      for="euphorie.client.model.Module"
+      class=".module.ModuleIdentificationView"
+      permission="euphorie.client.ViewSurvey"
+      layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
+      />
+
+  <browser:page
+      name="identification"
       for="euphorie.client.model.Risk"
       class=".risk.RiskIdentificationView"
       permission="euphorie.client.ViewSurvey"

@@ -62,6 +62,37 @@ class FindNextQuestionTests(NavigationViewTestCase):
         self.assertIs(self.view(before, survey).next_question, conditional)
         self.assertIs(self.view(after, survey).previous_question, conditional)
 
+    def test_module_and_risk_navigation_use_only_matching_answers_in_this_session(self):
+        survey = createSurvey()
+        source = survey.addChild(Choice(title="Equipment", zodb_path="1"))
+        module = survey.addChild(
+            model.Module(
+                title="Room", module_id="2", zodb_path="2", has_description=True
+            )
+        )
+        conditional = survey.addChild(
+            Choice(title="Follow-up", zodb_path="3", condition="1/chair|1/desk_top")
+        )
+        risk = survey.addChild(model.Risk(title="Risk", zodb_path="4"))
+        other = model.SurveySession(
+            title="Other", zodb_path="survey", account=survey.account
+        )
+        other_source = other.addChild(Choice(title="Equipment", zodb_path="1"))
+        other_source.set_options_by_zodb_path(["1/chair"])
+        source.set_options_by_zodb_path(["1/desk", "1/deskXtop"])
+
+        def identification(item):
+            context = item.__of__(TraversedSession(survey).__of__(self.portal))
+            return getMultiAdapter(
+                (context, self.get_client_request()), name="identification"
+            )
+
+        self.assertIs(identification(module).next_question, risk)
+        self.assertIs(identification(risk).previous_question, module)
+        source.set_options_by_zodb_path(["1/desk_top"])
+        self.assertIs(identification(module).next_question, conditional)
+        self.assertIs(identification(risk).previous_question, conditional)
+
     def test_choice_feedback_redirect(self):
         survey = createSurvey()
         choice = survey.addChild(Choice(title="Choice", zodb_path="1"))
