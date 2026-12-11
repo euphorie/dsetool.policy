@@ -845,3 +845,8 @@ msgstr "Inicio rápido"
 
 msgid "Last update of recommendations and e-tool content"
 msgstr "Última actualización de las recomendaciones y del contenido de la herramienta electrónica"
+
+#. Default: "Part"
+#: src/dsetool/policy/browser/recommendations_dictionary.py:52
+msgid "label_part"
+msgstr "Parte"

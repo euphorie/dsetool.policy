@@ -828,3 +828,8 @@ msgstr "Greita pradžia"
 
 msgid "Last update of recommendations and e-tool content"
 msgstr "Paskutinis rekomendacijų ir e. priemonės turinio atnaujinimas"
+
+#. Default: "Part"
+#: src/dsetool/policy/browser/recommendations_dictionary.py:52
+msgid "label_part"
+msgstr "Dalis"
