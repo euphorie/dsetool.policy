@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object name="euphorie.module">
+  <property name="behaviors" purge="false">
+    <element value="dsetool.module_recommendation" />
+  </property>
+</object>
