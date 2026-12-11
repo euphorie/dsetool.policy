@@ -121,6 +121,35 @@
       permission="zope.Public"
       />
 
+  <configure package="euphorie.client.browser">
+    <browser:page
+        name="report"
+        for="euphorie.client.adapters.session_traversal.ITraversedSurveySession"
+        class="dsetool.policy.browser.report.Report"
+        template="templates/report.pt"
+        permission="euphorie.client.ViewSurvey"
+        layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
+        />
+  </configure>
+
+  <browser:page
+      name="report_inventory"
+      for="euphorie.client.adapters.session_traversal.ITraversedSurveySession"
+      class=".report.ReportInventory"
+      template="templates/report_inventory.pt"
+      permission="euphorie.client.ViewSurvey"
+      layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
+      />
+
+  <browser:page
+      name="report_inventory_pdf"
+      for="euphorie.client.adapters.session_traversal.ITraversedSurveySession"
+      class=".report.ReportInventory"
+      template="templates/report_inventory_pdf.pt"
+      permission="euphorie.client.ViewSurvey"
+      layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
+      />
+
   <browser:page
       name="recommendations-dictionary"
       for="osha.oira.content.survey.IOSHASurveyMarker"

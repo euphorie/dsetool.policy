@@ -387,19 +387,44 @@ msgstr ""
 msgid "Last update of recommendations and e-tool content"
 msgstr ""
 
-#. Default: "Part"
-#: src/dsetool/policy/browser/recommendations_dictionary.py:52
-msgid "label_part"
-msgstr ""
-
-#. Default: "Measures:"
-#: euphorie/client/browser/templates/report_inventory.pt:73
+#: src/dsetool/policy/browser/templates/report_inventory.pt:73
 msgid "Measures:"
 msgstr ""
 
-#. Default: "Your answer:"
-#: euphorie/client/browser/templates/report_inventory.pt:71
+#: src/dsetool/policy/browser/templates/report_inventory.pt:71
 msgid "Your answer:"
+msgstr ""
+
+#. Default: "Download"
+#: src/dsetool/policy/browser/templates/report_inventory.pt:33
+msgid "button_download"
+msgstr ""
+
+#. Default: "Report"
+#: src/dsetool/policy/browser/templates/report_inventory.pt:29
+msgid "label_report"
+msgstr ""
+
+#. Default: "Good practices and guidance"
+#: src/dsetool/policy/browser/templates/recommendations_dictionary.pt:61
+#: src/dsetool/policy/browser/templates/report_inventory.pt:47
+msgid "label_report_inventory"
+msgstr ""
+
+#. Default: "Short questionnaire report"
+#: src/dsetool/policy/browser/templates/recommendations_dictionary.pt:64
+#: src/dsetool/policy/browser/templates/report_inventory.pt:50
+msgid "label_report_inventory_short"
+msgstr ""
+
+#. Default: "When you have finished the assessment to at least ${completion_threshold}% you will be able to create a report."
+#: src/dsetool/policy/browser/templates/report_inventory.pt:86
+msgid "report_intro_incomplete"
+msgstr ""
+
+#. Default: "Part"
+#: src/dsetool/policy/browser/report.py:59
+msgid "label_part"
 msgstr ""
 
 #: src/dsetool/policy/browser/templates/choice_identification.pt:77
