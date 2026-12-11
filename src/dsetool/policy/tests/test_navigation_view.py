@@ -8,6 +8,7 @@ from euphorie.client.browser.risk import IdentificationView
 from euphorie.client.interfaces import IClientSkinLayer
 from euphorie.testing import EuphorieIntegrationTestCase
 from lxml import html
+from osha.oira.client.browser.module import OSHAIdentificationView
 from zope.component import getMultiAdapter
 from zope.interface import alsoProvides
 from zope.interface import implementer
@@ -69,6 +70,16 @@ class FindNextQuestionTests(NavigationViewTestCase):
         self.assertEqual(
             view.request.response.getHeader("Location"),
             "http://nohost/survey/1/@@identification_feedback",
+        )
+
+    def test_module_identification_uses_osha_template(self):
+        module = model.Module(title="Module", zodb_path="1")
+        view = getMultiAdapter(
+            (module, self.get_client_request()), name="identification"
+        )
+        self.assertIsInstance(view, OSHAIdentificationView)
+        self.assertEqual(
+            view.template.filename, OSHAIdentificationView.template.filename
         )
 
     def test_risk_form_refreshes_the_step_navigation(self):
