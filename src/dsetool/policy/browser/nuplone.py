@@ -1,4 +1,4 @@
-from euphorie.content.option import IOption
+from dsetool.policy.content.option import IOption
 from euphorie.content.utils import DragDropHelper
 from plone.dexterity.browser.view import DefaultView
 

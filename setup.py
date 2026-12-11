@@ -49,6 +49,7 @@ setup(
         # -*- Extra requirements: -*-
         "collective.ftw.upgrade",
         "osha.oira",
+        "plone.app.upgrade",
         "roman",
         "z3c.jbot",
     ],
