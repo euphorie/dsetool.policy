@@ -1,4 +1,5 @@
 from base64 import b64encode
+from dsetool.policy.model import Option
 from euphorie.client import MessageFactory as _
 from euphorie.client import model
 from euphorie.client.browser.session import Report as EuphorieReport
@@ -110,10 +111,8 @@ class ReportInventory(InventoryReportBase):
     @memoize
     def selected_paths(self):
         rows = (
-            self.sqlsession.query(model.Option)
-            .join(
-                model.SurveyTreeItem, model.Option.choice_id == model.SurveyTreeItem.id
-            )
+            self.sqlsession.query(Option)
+            .join(model.SurveyTreeItem, Option.choice_id == model.SurveyTreeItem.id)
             .filter(model.SurveyTreeItem.session_id == self.context.session.id)
         )
         return [row.zodb_path for row in rows]

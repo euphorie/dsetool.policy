@@ -1,5 +1,6 @@
 from dsetool.policy.browser.status import StatusInventory
 from dsetool.policy.interfaces import IDSEToolPolicyClientLayer
+from dsetool.policy.model import Choice
 from dsetool.policy.testing import DSETOOL_POLICY_INTEGRATION_TESTING
 from dsetool.policy.tests.test_navigation_view import createSurvey
 from dsetool.policy.tests.test_navigation_view import TraversedSession
@@ -30,14 +31,12 @@ class InventoryStatusTests(EuphorieIntegrationTestCase):
         module = self.session.addChild(
             model.Module(title="Module", module_id="1", zodb_path="1")
         )
-        selected = module.addChild(model.Choice(title="Selected", zodb_path="1/1"))
+        selected = module.addChild(Choice(title="Selected", zodb_path="1/1"))
         selected.set_options_by_zodb_path(["1/1/yes"])
+        module.addChild(Choice(title="Postponed", postponed=True, zodb_path="1/2"))
+        module.addChild(Choice(title="Unvisited", zodb_path="1/3"))
         module.addChild(
-            model.Choice(title="Postponed", postponed=True, zodb_path="1/2")
-        )
-        module.addChild(model.Choice(title="Unvisited", zodb_path="1/3"))
-        module.addChild(
-            model.Choice(title="Conditional", condition="1/1/yes", zodb_path="1/4")
+            Choice(title="Conditional", condition="1/1/yes", zodb_path="1/4")
         )
         model.Session.flush()
 

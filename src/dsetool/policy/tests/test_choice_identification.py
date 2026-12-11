@@ -1,6 +1,7 @@
 from dsetool.policy.browser.choice import IdentificationFeedbackView
 from dsetool.policy.browser.choice import IdentificationView
 from dsetool.policy.interfaces import IDSEToolPolicyClientLayer
+from dsetool.policy.model import Choice
 from dsetool.policy.testing import DSETOOL_POLICY_INTEGRATION_TESTING
 from dsetool.policy.tests.test_navigation_view import createSurvey
 from dsetool.policy.tests.test_navigation_view import TraversedSession
@@ -18,7 +19,7 @@ class ChoiceIdentificationTests(EuphorieIntegrationTestCase):
     def setUp(self):
         super().setUp()
         session = createSurvey()
-        self.choice = session.addChild(model.Choice(title="Choice", zodb_path="1"))
+        self.choice = session.addChild(Choice(title="Choice", zodb_path="1"))
         self.choice.absolute_url = lambda: "http://nohost/survey/1"
         self.traversed = TraversedSession(session)
         self.context = self.choice.__of__(self.traversed)
@@ -65,7 +66,7 @@ class ChoiceIdentificationTests(EuphorieIntegrationTestCase):
         self.choice.set_options_by_zodb_path(["1/yes"])
         model.Session.flush()
         model.Session.expire(self.choice, ["options"])
-        self.traversed.session.addChild(model.Choice(title="Next", zodb_path="2"))
+        self.traversed.session.addChild(Choice(title="Next", zodb_path="2"))
         form = self.view()
         form.request.method = "POST"
         form.request.form.update(answer="postponed", next=["skip"])
@@ -77,7 +78,7 @@ class ChoiceIdentificationTests(EuphorieIntegrationTestCase):
         self.assertEqual(self.view().selected, ["1/yes"])
 
     def test_feedback_without_recommendations_advances(self):
-        self.traversed.session.addChild(model.Choice(title="Next", zodb_path="2"))
+        self.traversed.session.addChild(Choice(title="Next", zodb_path="2"))
         feedback = self.view("identification_feedback")
         feedback()
         self.assertEqual(

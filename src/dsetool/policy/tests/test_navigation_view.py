@@ -1,6 +1,7 @@
 from Acquisition import Implicit
 from dsetool.policy.browser.risk import RiskIdentificationView
 from dsetool.policy.interfaces import IDSEToolPolicyClientLayer
+from dsetool.policy.model import Choice
 from dsetool.policy.testing import DSETOOL_POLICY_INTEGRATION_TESTING
 from euphorie.client import model
 from euphorie.client.adapters.session_traversal import ITraversedSurveySession
@@ -48,11 +49,11 @@ class NavigationViewTestCase(EuphorieIntegrationTestCase):
 class FindNextQuestionTests(NavigationViewTestCase):
     def test_conditional_choice_in_both_directions(self):
         survey = createSurvey()
-        before = survey.addChild(model.Choice(title="Before", zodb_path="1"))
+        before = survey.addChild(Choice(title="Before", zodb_path="1"))
         conditional = survey.addChild(
-            model.Choice(title="Conditional", zodb_path="2", condition="1/yes")
+            Choice(title="Conditional", zodb_path="2", condition="1/yes")
         )
-        after = survey.addChild(model.Choice(title="After", zodb_path="3"))
+        after = survey.addChild(Choice(title="After", zodb_path="3"))
 
         self.assertIs(self.view(before, survey).next_question, after)
         self.assertIs(self.view(after, survey).previous_question, before)
@@ -63,7 +64,7 @@ class FindNextQuestionTests(NavigationViewTestCase):
 
     def test_choice_feedback_redirect(self):
         survey = createSurvey()
-        choice = survey.addChild(model.Choice(title="Choice", zodb_path="1"))
+        choice = survey.addChild(Choice(title="Choice", zodb_path="1"))
         choice.absolute_url = lambda: "http://nohost/survey/1"
         view = self.view(choice, survey)
         view.proceed_to_next({"next": ["feedback"]})
@@ -95,7 +96,7 @@ class FindNextQuestionTests(NavigationViewTestCase):
     def test_risk_navigation_uses_the_client_layer(self):
         survey = createSurvey()
         risk = survey.addChild(model.Risk(title="Risk", zodb_path="1"))
-        choice = survey.addChild(model.Choice(title="Choice", zodb_path="2"))
+        choice = survey.addChild(Choice(title="Choice", zodb_path="2"))
         context = risk.__of__(TraversedSession(survey))
         request = self.get_client_request()
         view = getMultiAdapter((context, request), name="identification")
@@ -114,15 +115,15 @@ class FindNextQuestionTests(NavigationViewTestCase):
 
     def testSingleQuestion(self):
         survey = createSurvey()
-        child = model.Choice(title="Choice", zodb_path="1")
+        child = Choice(title="Choice", zodb_path="1")
         survey.addChild(child)
         self.assertTrue(self.view(child, survey).next_question is None)
 
     def test_Question_at_same_level_as_module(self):
         survey = createSurvey()
-        child = model.Choice(title="Choice", zodb_path="1")
+        child = Choice(title="Choice", zodb_path="1")
         survey.addChild(child)
-        sister = model.Choice(title="Choice", zodb_path="2")
+        sister = Choice(title="Choice", zodb_path="2")
         survey.addChild(sister)
         self.assertTrue(self.view(child, survey).next_question is sister)
 
@@ -130,7 +131,7 @@ class FindNextQuestionTests(NavigationViewTestCase):
         survey = createSurvey()
         mod1 = model.Module(title="Module 1", module_id="1", zodb_path="1")
         survey.addChild(mod1)
-        c1 = model.Choice(title="Choice 1", zodb_path="1/2")
+        c1 = Choice(title="Choice 1", zodb_path="1/2")
         mod1.addChild(c1)
         mod2 = model.Module(
             title="Module 2", module_id="2", zodb_path="2", has_description=True
@@ -144,7 +145,7 @@ class FindNextQuestionTests(NavigationViewTestCase):
             title="Module 1", module_id="1", zodb_path="1", skip_children=True
         )
         survey.addChild(mod1)
-        c1 = model.Choice(title="Choice 1", zodb_path="1/1", has_description=True)
+        c1 = Choice(title="Choice 1", zodb_path="1/1", has_description=True)
         mod1.addChild(c1)
         mod2 = model.Module(
             title="Module 2", module_id="2", zodb_path="2", has_description=True
@@ -156,7 +157,7 @@ class FindNextQuestionTests(NavigationViewTestCase):
         survey = createSurvey()
         mod1 = model.Module(title="Module 1", module_id="1", zodb_path="1")
         survey.addChild(mod1)
-        c1 = model.Choice(title="Choice 1", zodb_path="1/1")
+        c1 = Choice(title="Choice 1", zodb_path="1/1")
         mod1.addChild(c1)
         mod2 = model.Module(
             title="Module 2", module_id="2", zodb_path="2", has_description=False
@@ -172,15 +173,15 @@ class FindNextQuestionTests(NavigationViewTestCase):
 class FindPreviousQuestionTests(NavigationViewTestCase):
     def testSingleQuestion(self):
         survey = createSurvey()
-        child = model.Choice(title="Choice", zodb_path="1")
+        child = Choice(title="Choice", zodb_path="1")
         survey.addChild(child)
         self.assertTrue(self.view(child, survey).previous_question is None)
 
     def testQuestionAtSameModule(self):
         survey = createSurvey()
-        child = model.Choice(title="Choice 1", zodb_path="1")
+        child = Choice(title="Choice 1", zodb_path="1")
         survey.addChild(child)
-        sister = model.Choice(title="Choice 2", zodb_path="2")
+        sister = Choice(title="Choice 2", zodb_path="2")
         survey.addChild(sister)
         self.assertTrue(self.view(sister, survey).previous_question is child)
 
@@ -188,7 +189,7 @@ class FindPreviousQuestionTests(NavigationViewTestCase):
         survey = createSurvey()
         mod1 = model.Module(title="Module 1", module_id="1", zodb_path="1")
         survey.addChild(mod1)
-        c1 = model.Choice(title="Choice 1", zodb_path="1/1")
+        c1 = Choice(title="Choice 1", zodb_path="1/1")
         mod1.addChild(c1)
         mod2 = model.Module(title="Module 2", module_id="2", zodb_path="2")
         survey.addChild(mod2)
@@ -204,7 +205,7 @@ class FindPreviousQuestionTests(NavigationViewTestCase):
             skip_children=True,
         )
         survey.addChild(mod1)
-        c1 = model.Choice(title="Choice 1", zodb_path="1/1")
+        c1 = Choice(title="Choice 1", zodb_path="1/1")
         mod1.addChild(c1)
         mod2 = model.Module(title="Module 2", module_id="2", zodb_path="2")
         survey.addChild(mod2)
@@ -216,7 +217,7 @@ class FindPreviousQuestionTests(NavigationViewTestCase):
             title="Module 1", module_id="1", zodb_path="1", has_description=True
         )
         survey.addChild(mod1)
-        c1 = model.Choice(title="Choice 1", zodb_path="1/1")
+        c1 = Choice(title="Choice 1", zodb_path="1/1")
         mod1.addChild(c1)
         mod2 = model.Module(
             title="Module 2", module_id="2", zodb_path="2", has_description=False

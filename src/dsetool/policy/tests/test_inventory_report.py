@@ -1,6 +1,7 @@
 from dsetool.policy.browser.report import Report
 from dsetool.policy.browser.report import ReportInventory
 from dsetool.policy.interfaces import IDSEToolPolicyClientLayer
+from dsetool.policy.model import Choice
 from dsetool.policy.testing import DSETOOL_POLICY_INTEGRATION_TESTING
 from dsetool.policy.tests.test_navigation_view import createSurvey
 from dsetool.policy.tests.test_navigation_view import TraversedSession
@@ -136,7 +137,7 @@ class InventoryReportViewTests(EuphorieIntegrationTestCase):
         )
         model.Session.add(other)
         for survey, answer in ((self.session, "yes"), (other, "no")):
-            choice = survey.addChild(model.Choice(title="Choice", zodb_path="1/2"))
+            choice = survey.addChild(Choice(title="Choice", zodb_path="1/2"))
             choice.set_options_by_zodb_path([f"1/2/{answer}"])
         model.Session.flush()
         for name in ("report_inventory", "report_inventory_pdf"):
