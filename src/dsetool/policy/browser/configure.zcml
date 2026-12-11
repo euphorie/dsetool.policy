@@ -30,6 +30,15 @@
       />
 
   <browser:page
+      name="clone-session"
+      for="euphorie.client.adapters.session_traversal.ITraversedSurveySession"
+      class=".session.CloneInventorySession"
+      attribute="clone"
+      permission="zope2.View"
+      layer="dsetool.policy.interfaces.IDSEToolPolicyClientLayer"
+      />
+
+  <browser:page
       name="start"
       for="euphorie.client.adapters.session_traversal.ITraversedSurveySession"
       class="euphorie.client.browser.session.Start"
