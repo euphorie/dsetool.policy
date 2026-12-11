@@ -105,6 +105,30 @@
 
   <!-- NuPlone content views -->
   <browser:page
+      name="upload"
+      for="euphorie.content.sector.Sector"
+      class=".upload.InventoryImportSurvey"
+      permission="euphorie.content.AddNewRIEContent"
+      layer="plonetheme.nuplone.skin.interfaces.NuPloneSkin"
+      />
+
+  <browser:page
+      name="upload"
+      for="euphorie.content.sector.Sector"
+      class=".upload.InventoryOSHAImportSurvey"
+      permission="euphorie.content.AddNewRIEContent"
+      layer="osha.oira.interfaces.IOSHAContentSkinLayer"
+      />
+
+  <browser:page
+      name="quaive-upload-survey"
+      for="euphorie.content.sector.Sector"
+      class=".upload.InventoryQuaiveImportSurvey"
+      permission="euphorie.content.AddNewRIEContent"
+      layer="osha.oira.interfaces.IOSHAContentSkinLayer"
+      />
+
+  <browser:page
       name="export"
       for="euphorie.content.survey.Survey"
       class=".export.InventoryExportSurvey"
