@@ -7,6 +7,7 @@ from euphorie.client.adapters.session_traversal import ITraversedSurveySession
 from euphorie.client.browser.risk import IdentificationView
 from euphorie.client.interfaces import IClientSkinLayer
 from euphorie.testing import EuphorieIntegrationTestCase
+from lxml import html
 from zope.component import getMultiAdapter
 from zope.interface import alsoProvides
 from zope.interface import implementer
@@ -69,6 +70,16 @@ class FindNextQuestionTests(NavigationViewTestCase):
             view.request.response.getHeader("Location"),
             "http://nohost/survey/1/@@identification_feedback",
         )
+
+    def test_risk_form_refreshes_the_step_navigation(self):
+        risk = model.Risk(title="Risk", zodb_path="1")
+        request = self.get_client_request()
+        view = getMultiAdapter((risk, request), name="identification")
+        form = html.parse(view.template.filename).xpath("//form")[0]
+        self.assertIn("source: #steps; target: #steps", form.get("data-pat-inject"))
+
+        risk.is_custom_risk = True
+        self.assertEqual(view.template.filename, view.custom_risk_template.filename)
 
     def test_risk_navigation_uses_the_client_layer(self):
         survey = createSurvey()
