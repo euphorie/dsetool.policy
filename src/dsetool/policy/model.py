@@ -83,6 +83,18 @@ class Option(model.BaseObject):
     choice = orm.relationship(Choice, back_populates="options")
 
 
+def count_choices(module_ids):
+    """Count unconditional choices, including postponed ones as answered."""
+    answered = sql.or_(Choice.postponed.is_(True), Choice.options.any())
+    return (
+        Session.query(
+            sql.func.count(Choice.id), sql.func.count(sql.case((answered, 1)))
+        )
+        .filter(Choice.parent_id.in_(module_ids), Choice.condition.is_(None))
+        .one()
+    )
+
+
 def _visible_question_filter():
     tree = model.SurveyTreeItem.__table__
     choice = Choice.__table__
