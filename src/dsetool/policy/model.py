@@ -34,6 +34,10 @@ class Choice(model.SurveyTreeItem):
     )
 
     @property
+    def survey_state(self):
+        return self.condition
+
+    @property
     def is_visible(self):
         if not self.condition:
             return True
