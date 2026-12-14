@@ -1,5 +1,8 @@
 from Acquisition import aq_chain
 from Acquisition import aq_inner
+from dsetool.policy.content.choice import IChoice
+from dsetool.policy.model import Choice
+from euphorie.client.interfaces import ISurveyTreeItemFactory
 from euphorie.content.fti import ConditionalDexterityFTI
 from euphorie.content.fti import IConstructionFilter
 from euphorie.content.survey import get_tool_type
@@ -40,3 +43,17 @@ class ChoiceConstructionFilter:
                 return tool_types[tool_type].get("allow_choice", False)
         # If we're not inside a survey we don't care what happens
         return True
+
+
+@adapter(IChoice)
+@implementer(ISurveyTreeItemFactory)
+class ChoiceTreeItemFactory:
+    def __init__(self, context):
+        self.context = context
+
+    def __call__(self, title):
+        return Choice(
+            title=title,
+            postponed=False,
+            condition=self.context.get_client_condition() or None,
+        )
