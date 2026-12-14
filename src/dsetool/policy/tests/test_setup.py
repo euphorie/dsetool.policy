@@ -10,7 +10,11 @@ from zope.component import getMultiAdapter
 from zope.component import getUtility
 from zope.publisher.interfaces import IPublishTraverse
 
+import json
 import unittest
+
+
+NAVIGATION_TILE = "plonetheme.nuplone.appconfigtile_navigation"
 
 
 class TestSetup(unittest.TestCase):
@@ -70,6 +74,32 @@ class TestSetup(unittest.TestCase):
         self.assertEqual(
             workflow.getChainFor("euphorie.recommendation"),
             ("dsetool_recommendation_workflow",),
+        )
+
+    def test_inventory_navigation_tile(self):
+        tiles = json.loads(api.portal.get_registry_record(NAVIGATION_TILE))["tiles"]
+        self.assertIn("'euphorie.choice'", tiles)
+        self.assertIn("'euphorie.option'", tiles)
+
+    def test_navigation_tile_upgrade_preserves_customizations(self):
+        config = {
+            "type": "group",
+            "tiles": (
+                "navtree [context.portal_type in "
+                "['custom', 'euphorie.choice'] ]\nlocal.tile"
+            ),
+        }
+        api.portal.set_registry_record(NAVIGATION_TILE, json.dumps(config))
+        setup = self.portal.portal_setup
+        steps = setup.listUpgrades("dsetool.policy:default", show_old=True, simple=True)
+        step = next(s for s in steps if s.dest == ("20261214000000",))
+        step.doStep(setup)
+        step.doStep(setup)
+        config["tiles"] = config["tiles"].replace(
+            "'euphorie.choice'", "'euphorie.choice', 'euphorie.option'"
+        )
+        self.assertEqual(
+            json.loads(api.portal.get_registry_record(NAVIGATION_TILE)), config
         )
 
     def test_plone_displayed_types(self):
@@ -147,3 +177,9 @@ class TestUninstall(unittest.TestCase):
             self.assertNotIn(
                 type, displayed_types, f"{type!r} still in displayed types"
             )
+
+    def test_inventory_navigation_tile_removed(self):
+        tiles = json.loads(api.portal.get_registry_record(NAVIGATION_TILE))["tiles"]
+        self.assertIn("'euphorie.module'", tiles)
+        self.assertNotIn("'euphorie.choice'", tiles)
+        self.assertNotIn("'euphorie.option'", tiles)

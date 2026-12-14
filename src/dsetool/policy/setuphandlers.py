@@ -7,6 +7,10 @@ from sqlalchemy import inspect
 from zope.interface import implementer
 from zope.sqlalchemy import datamanager
 
+import ast
+import json
+import re
+
 
 @implementer(INonInstallable)
 class HiddenProfiles(object):
@@ -61,8 +65,39 @@ def ensure_inventory_tables():
     datamanager.mark_changed(session)
 
 
+def configure_navigation_tile(uninstall=False):
+    """Update only the portal type list of the NuPlone navigation tree."""
+    key = "plonetheme.nuplone.appconfigtile_navigation"
+    value = api.portal.get_registry_record(key, default=None)
+    if not value:
+        return
+    config = json.loads(value)
+    tiles = config.get("tiles", "")
+    match = re.search(
+        r"(?m)^\s*navtree\s+\[context\.portal_type in (\[[^\]\n]*\])", tiles
+    )
+    if not match:
+        return
+    try:
+        types = ast.literal_eval(match.group(1))
+    except (ValueError, SyntaxError):
+        # A site can use a dynamic expression instead of a list of names.
+        return
+    inventory = ("euphorie.choice", "euphorie.option")
+    if uninstall:
+        updated = [name for name in types if name not in inventory]
+    else:
+        updated = types + [name for name in inventory if name not in types]
+    if updated != types:
+        config["tiles"] = (
+            tiles[: match.start(1)] + repr(updated) + tiles[match.end(1) :]
+        )
+        api.portal.set_registry_record(key, json.dumps(config))
+
+
 def post_install(context):
     ensure_inventory_tables()
+    configure_navigation_tile()
 
 
 def _clean_up_plone_displayed_types():
@@ -85,3 +120,4 @@ def _clean_up_plone_displayed_types():
 def post_uninstall(context):
     """Uninstall script"""
     _clean_up_plone_displayed_types()
+    configure_navigation_tile(uninstall=True)
